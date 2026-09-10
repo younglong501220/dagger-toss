@@ -1,0 +1,6 @@
+{
+  "name": "Knife Hit - 飛刀挑戰",
+  "description": "經典街機飛刀挑戰遊戲，具備旋轉原木靶、即時碰撞判定、關卡推進、木塊破碎與 Web Audio 打擊音效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
