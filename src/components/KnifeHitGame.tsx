@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Volume2, VolumeX, RotateCcw, Trophy, Award } from 'lucide-react';
 import { soundManager } from '../audio';
@@ -338,6 +339,17 @@ export const KnifeHitGame: React.FC = () => {
     }
   };
 
+  // 暫停鈕（遊戲進行中才出現）、P／Esc、切換分頁自動暫停
+  useEffect(
+    () =>
+      gamePause.mount({
+        container: containerRef.current,
+        top: 56,
+        canPause: () => stateRef.current === 'PLAYING' || stateRef.current === 'STAGE_CLEAR',
+      }),
+    [],
+  );
+
   // Keyboard handler
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -565,7 +577,8 @@ export const KnifeHitGame: React.FC = () => {
     };
 
     const loop = () => {
-      update();
+      // 暫停中只畫面、不更新
+      if (!gamePause.isPaused()) update();
       render();
       animId = requestAnimationFrame(loop);
     };

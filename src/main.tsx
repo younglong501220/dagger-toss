@@ -1,3 +1,4 @@
+import './pauseControl'; // 要最先載入，才能接管遊戲之後建立的聲音
 import './fixedRaf';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
