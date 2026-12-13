@@ -692,7 +692,7 @@ export const KnifeHitGame: React.FC = () => {
               <Award size={36} />
             </div>
             <h1 className="text-3xl font-black text-white tracking-wide mb-2 drop-shadow-sm">
-              飛刀挑戰
+              飛刀擲木
             </h1>
             <p className="text-sm text-slate-300/90 max-w-xs mb-8 leading-relaxed">
               點擊螢幕或按 <kbd className="px-1.5 py-0.5 bg-white/15 rounded text-white font-mono text-xs">Space</kbd> 空白鍵發射飛刀。
